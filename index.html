@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Silverline Bank | Modern Digital Banking</title>
+    <style>
+        /* ---------- GLOBAL RESET & AESTHETIC GRAY/WHITE STYLING ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: #f1f4f9;
+            background-image: radial-gradient(circle at 10% 20%, rgba(220, 225, 235, 0.4) 0%, rgba(245, 248, 250, 0.9) 90%);
+            min-height: 100vh;
+            padding: 24px 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+        }
+
+        .glass-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #334155;
+        }
+
+        .glass-header h1 {
+            font-weight: 600;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-bar {
+            background: #ffffff;
+            padding: 0 8px;
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e9edf2;
+            gap: 4px;
+        }
+
+        .nav-bar a {
+            padding: 14px 24px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #334155;
+            border-radius: 40px;
+            transition: all 0.2s;
+            margin: 6px 4px;
+            cursor: pointer;
+        }
+
+        .nav-bar a:hover { background: #f1f5f9; color: #0f172a; }
+        .nav-bar a.active { background: #1e293b; color: white; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            padding: 32px;
+        }
+
+        .stat-card-silver {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            padding: 26px 20px;
+            text-align: center;
+            transition: all 0.25s;
+        }
+
+        .stat-card-silver:hover { transform: translateY(-3px); background: #ffffff; }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 8px;
+        }
+
+        .stat-label {
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin: 20px;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1e293b;
+            font-size: 0.85rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            background: #fefefe;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+        }
+
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover { background: #0f172a; transform: translateY(-1px); }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 24px 28px 24px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 16px 12px;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf2f7;
+            color: #1e293b;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .type-badge.deposit { background: #e6f7ec; color: #166534; }
+        .type-badge.withdraw { background: #fee9e6; color: #9b2c1d; }
+        .type-badge.transfer { background: #e9eef5; color: #1e3a8a; }
+
+        .balance-positive { font-weight: 700; color: #0f172a; }
+
+        .login-card {
+            max-width: 460px;
+            margin: 60px auto;
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eef2f8;
+        }
+
+        .action-squares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin: 20px 28px;
+        }
+        .action-tile {
+            background: #f9fbfd;
+            border: 1px solid #eef2f6;
+            border-radius: 24px;
+            padding: 24px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-tile:hover { background: #ffffff; border-color: #cbd5e1; transform: scale(0.98);}
+        .action-icon { font-size: 2rem; margin-bottom: 12px; }
+
+        .hero-section {
+            background: #ffffff;
+            border-radius: 32px;
+            margin: 16px 20px 24px 20px;
+            padding: 48px 32px;
+            text-align: center;
+            border: 1px solid #edf2f7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 0.75rem;
+            color: #64748b;
+            border-top: 1px solid #ecf3f9;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 12px; }
+            .stats-grid { padding: 20px; gap: 16px; }
+            .form-card { margin: 12px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+    // ==================== DATA LAYER (LocalStorage) ====================
+    const DB = {
+        accounts: 'silverline_accounts',
+        customers: 'silverline_customers',
+        transactions: 'silverline_transactions'
+    };
+
+    function loadData() {
+        let accounts = localStorage.getItem(DB.accounts);
+        let customers = localStorage.getItem(DB.customers);
+        let transactions = localStorage.getItem(DB.transactions);
+
+        if (!accounts) {
+            accounts = [
+                { id: 1, account_name: "Eleanor Pierce", account_number: "SLB1001", balance: 5240.75, status: "active", created_at: new Date().toISOString() },
+                { id: 2, account_name: "Marcus Velez", account_number: "SLB1002", balance: 3820.50, status: "active", created_at: new Date().toISOString() },
+                { id: 3, account_name: "Clara Bennett", account_number: "SLB1003", balance: 1750.00, status: "active", created_at: new Date().toISOString() }
+            ];
+            localStorage.setItem(DB.accounts, JSON.stringify(accounts));
+        } else accounts = JSON.parse(accounts);
+
+        if (!customers) {
+            customers = [
+                { id: 1, username: "eleanor", password: "pass123", full_name: "Eleanor Pierce", email: "eleanor@silverline.com", account_id: 1 },
+                { id: 2, username: "marcus", password: "pass123", full_name: "Marcus Velez", email: "marcus@silverline.com", account_id: 2 },
+                { id: 3, username: "clara", password: "pass123", full_name: "Clara Bennett", email: "clara@silverline.com", account_id: 3 }
+            ];
+            localStorage.setItem(DB.customers, JSON.stringify(customers));
+        } else customers = JSON.parse(customers);
+
+        if (!transactions) {
+            transactions = [];
+            localStorage.setItem(DB.transactions, JSON.stringify(transactions));
+        } else transactions = JSON.parse(transactions);
+
+        return { accounts, customers, transactions };
+    }
+
+    function saveAccounts(accounts) { localStorage.setItem(DB.accounts, JSON.stringify(accounts)); }
+    function saveCustomers(customers) { localStorage.setItem(DB.customers, JSON.stringify(customers)); }
+    function saveTransactions(transactions) { localStorage.setItem(DB.transactions, JSON.stringify(transactions)); }
+
+    function addTransaction(accountId, type, amount, relatedId = null, desc = "") {
+        let { transactions } = loadData();
+        const newTx = {
+            id: Date.now(),
+            account_id: accountId,
+            type: type,
+            amount: amount,
+            related_account_id: relatedId,
+            description: desc || `${type.toUpperCase()} of $${amount.toFixed(2)}`,
+            date: new Date().toISOString()
+        };
+        transactions.push(newTx);
+        saveTransactions(transactions);
+    }
+
+    function updateBalance(accountId, newBalance) {
+        let { accounts } = loadData();
+        const idx = accounts.findIndex(a => a.id === accountId);
+        if (idx !== -1) {
+            accounts[idx].balance = newBalance;
+            saveAccounts(accounts);
+        }
+    }
+
+    // Helper to get fresh stats
+    function getFreshStats() {
+        const { accounts, customers, transactions } = loadData();
+        return {
+            totalAccounts: accounts.length,
+            totalFunds: accounts.reduce((s, a) => s + a.balance, 0),
+            totalCustomers: customers.length,
+            totalTransactions: transactions.length
+        };
+    }
+
+    // ==================== SESSION ====================
+    let session = {
+        adminLogged: false,
+        customerLogged: false,
+        customerInfo: null
+    };
+
+    // ==================== RENDER ENGINE ====================
+    function renderApp() {
+        const hash = window.location.hash || '#landing';
+        if (hash === '#admin' || (session.adminLogged && hash.startsWith('#admin'))) {
+            if (!session.adminLogged && hash !== '#admin') renderAdminLogin();
+            else renderAdminDashboard();
+        } 
+        else if (hash === '#customer' || (session.customerLogged && hash.startsWith('#customer'))) {
+            if (!session.customerLogged && hash !== '#customer') renderCustomerLogin();
+            else renderCustomerArea();
+        }
+        else { renderLanding(); }
+    }
+
+    // ==================== LANDING PAGE ====================
+    function renderLanding() {
+        const stats = getFreshStats();
+        document.getElementById("root").innerHTML = `
+            <div class="app-container">
+                <div style="padding: 20px 32px; background:white; border-bottom:1px solid #eef2f6; display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center;">
+                    <div style="font-weight:700; font-size:1.6rem; color:#1e293b;">🏦 Silverline<span style="font-weight:400;"> Bank</span></div>
+                    <div style="display:flex; gap:12px;">
+                        <button class="btn-secondary" style="padding:8px 20px;" onclick="window.location.hash='#customer'">Customer Login</button>
+                        <button class="btn-primary" style="padding:8px 20px; width:auto;" onclick="window.location.hash='#admin'">Admin</button>
+                    </div>
+                </div>
+                <div class="hero-section">
+                    <h1 style="font-size:2.6rem; color:#0f172a;">Banking, refined.</h1>
+                    <p style="color:#475569; margin: 16px 0;">Secure, minimal, and always transparent.</p>
+                    <button class="btn-primary" style="width:auto; padding: 12px 32px;" onclick="window.location.hash='#customer'">Access Account →</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card-silver"><div class="stat-label">Total accounts</div><div class="stat-number">${stats.totalAccounts}</div></div>
+                    <div class="stat-card-silver"><div class="stat-label">Portfolio value</div><div class="stat-number">$${stats.totalFunds.toFixed(2)}</div></div>
+                    <div class="stat-card-silver"><div class="stat-label">Transactions</div><div class="stat-number">${stats.totalTransactions}</div></div>
+                </div>
+                <footer>© Silverline Bank — modern digital experience</footer>
+            </div>
+        `;
+    }
+
+    // ==================== ADMIN LOGIN ====================
+    function renderAdminLogin() {
+        document.getElementById("root").innerHTML = `
+            <div class="login-card">
+                <h2 style="font-weight:600; margin-bottom:20px;">🔐 Admin access</h2>
+                <form id="adminLoginForm">
+                    <div class="form-group"><label>Password</label><input type="password" id="adminPassword" placeholder="Enter master key" required></div>
+                    <button type="submit" class="btn-primary">Authenticate</button>
+                </form>
+                <div style="margin-top:24px; text-align:center;"><a href="#" onclick="window.location.hash='#landing'" style="color:#475569;">← Back to home</a></div>
+                <div style="margin-top:20px; background:#f8fafc; border-radius:20px; padding:12px; font-size:0.8rem; color:#475569;">Demo password: <strong>admin123</strong></div>
+            </div>
+        `;
+        document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById("adminPassword").value;
+            if (pwd === "admin123") {
+                session.adminLogged = true;
+                window.location.hash = "#admin/dashboard";
+                renderApp();
+            } else alert("Invalid password");
+        });
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function renderAdminDashboard() {
+        const stats = getFreshStats();
+        document.getElementById("root").innerHTML = `
+            <div class="app-container">
+                <div class="glass-header"><h1>⚙️ Admin Console</h1><button id="adminLogoutBtn" class="btn-secondary" style="background:#334155; color:white; border:none;">Logout</button></div>
+                <div class="nav-bar">
+                    <a data-admin-view="dashboard" class="active">📊 Dashboard</a>
+                    <a data-admin-view="create">➕ Create account</a>
+                    <a data-admin-view="accounts">📋 All accounts</a>
+                    <a data-admin-view="transact">💸 Transactions</a>
+                    <a data-admin-view="logs">📜 Transaction log</a>
+                </div>
+                <div id="adminDynamicPanel"></div>
+            </div>
+        `;
+        document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+            session.adminLogged = false;
+            window.location.hash = "#landing";
+            renderApp();
+        });
+        
+        // Navigation event listeners
+        const navLinks = document.querySelectorAll("[data-admin-view]");
+        navLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const view = link.getAttribute("data-admin-view");
+                navLinks.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+                if (view === "dashboard") showAdminDashboardStats();
+                if (view === "create") showCreateAccountForm();
+                if (view === "accounts") showAllAccountsList();
+                if (view === "transact") showTransactionControl();
+                if (view === "logs") showFullTransactionLog();
+            });
+        });
+        
+        function showAdminDashboardStats() {
+            const freshStats = getFreshStats();
+            let { transactions, accounts } = loadData();
+            const recentTx = [...transactions].reverse().slice(0, 6);
+            const panel = document.getElementById("adminDynamicPanel");
+            panel.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card-silver"><div class="stat-label">Total Accounts</div><div class="stat-number" id="adminTotalAcc">${freshStats.totalAccounts}</div></div>
+                    <div class="stat-card-silver"><div class="stat-label">Total funds</div><div class="stat-number" id="adminTotalFunds">$${freshStats.totalFunds.toFixed(2)}</div></div>
+                    <div class="stat-card-silver"><div class="stat-label">Customers</div><div class="stat-number" id="adminTotalCust">${freshStats.totalCustomers}</div></div>
+                </div>
+                <div class="form-card"><h3 style="margin-bottom:16px;">📌 Recent activity</h3><div class="table-wrapper"><table class="data-table"><thead><tr><th>Date</th><th>Account</th><th>Type</th><th>Amount</th></tr></thead><tbody>
+                    ${recentTx.map(tx => {
+                        const acc = accounts.find(a=>a.id===tx.account_id);
+                        return `<tr><td>${new Date(tx.date).toLocaleString()}</td><td>${acc?.account_name || 'Deleted'}</td><td><span class="type-badge ${tx.type}">${tx.type}</span></td><td>$${tx.amount.toFixed(2)}</td></tr>`;
+                    }).join('')}
+                </tbody></table></div></div>
+            `;
+        }
+        
+        function showCreateAccountForm() {
+            const panel = document.getElementById("adminDynamicPanel");
+            panel.innerHTML = `<div class="form-card"><h3>➕ New client & account</h3><form id="newAccForm">
+                <div class="form-group"><label>Full name</label><input id="fullName" required></div>
+                <div class="form-group"><label>Username</label><input id="username" required></div>
+                <div class="form-group"><label>Password</label><input id="password" required></div>
+                <div class="form-group"><label>Email</label><input id="email" type="email"></div>
+                <div class="form-group"><label>Initial balance ($)</label><input id="initBal" type="number" step="0.01" value="0"></div>
+                <button type="submit" class="btn-primary">Create account</button>
+            </form></div>`;
+            document.getElementById("newAccForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                let { accounts, customers } = loadData();
+                const name = document.getElementById("fullName").value;
+                const uname = document.getElementById("username").value;
+                const pwd = document.getElementById("password").value;
+                const email = document.getElementById("email").value;
+                const balance = parseFloat(document.getElementById("initBal").value) || 0;
+                if (!name || !uname || !pwd) return alert("Fill required fields");
+                const newId = accounts.length ? Math.max(...accounts.map(a=>a.id)) + 1 : 4;
+                const accNumber = "SLB" + (1000 + newId) + Math.floor(Math.random() * 100);
+                const newAcc = { id: newId, account_name: name, account_number: accNumber, balance: balance, status: "active", created_at: new Date().toISOString() };
+                accounts.push(newAcc);
+                customers.push({ id: newId, username: uname, password: pwd, full_name: name, email, account_id: newId });
+                saveAccounts(accounts);
+                saveCustomers(customers);
+                alert(`✅ Account ${accNumber} created. Username: ${uname}`);
+                showAllAccountsList(); // refresh list view
+                // update dashboard numbers via re-render of stats if needed
+                const fresh = getFreshStats();
+                const totalSpan = document.getElementById("adminTotalAcc");
+                if(totalSpan) totalSpan.innerText = fresh.totalAccounts;
+            });
+        }
+        
+        function showAllAccountsList() {
+            let { accounts } = loadData();
+            const panel = document.getElementById("adminDynamicPanel");
+            panel.innerHTML = `<div class="table-wrapper"><table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Account #</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody>
+                ${accounts.map(acc => `
+                <tr>
+                    <td>${acc.id}</td><td>${acc.account_name}</td><td>${acc.account_number}</td><td class="balance-positive">$${acc.balance.toFixed(2)}</td><td>${acc.status}</td>
+                    <td><button class="btn-secondary" style="padding:6px 12px;" onclick="window.deleteAccountById(${acc.id})">Delete</button></td>
+                </tr>
+                `).join('')}
+            </tbody></table></div>`;
+        }
+        
+        function showTransactionControl() {
+            let { accounts } = loadData();
+            const panel = document.getElementById("adminDynamicPanel");
+            panel.innerHTML = `<div style="display:grid; gap:28px; margin:24px;">
+                <div class="form-card"><h3>💰 Deposit / Withdraw</h3><form id="simpleTxForm"><div class="form-group"><label>Account</label><select id="txAccId">${accounts.map(a=>`<option value="${a.id}">${a.account_name} ($${a.balance.toFixed(2)})</option>`).join('')}</select></div>
+                <div class="form-group"><label>Type</label><select id="txType"><option value="deposit">Deposit (+)</option><option value="withdraw">Withdraw (-)</option></select></div>
+                <div class="form-group"><label>Amount</label><input id="txAmount" type="number" step="0.01" required></div>
+                <button type="submit" class="btn-primary">Execute</button></form></div>
+                <div class="form-card"><h3>🔄 Transfer between accounts</h3><form id="transferAdminForm"><div class="form-group"><label>From account</label><select id="fromAccId">${accounts.map(a=>`<option value="${a.id}">${a.account_name}</option>`).join('')}</select></div>
+                <div class="form-group"><label>To account</label><select id="toAccId">${accounts.map(a=>`<option value="${a.id}">${a.account_name}</option>`).join('')}</select></div>
+                <div class="form-group"><label>Amount</label><input id="transferAmount" type="number" step="0.01" required></div>
+                <button type="submit" class="btn-primary">Transfer</button></form></div>
+            </div>`;
+            
+            document.getElementById("simpleTxForm")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let { accounts } = loadData();
+                const accId = parseInt(document.getElementById("txAccId").value);
+                const type = document.getElementById("txType").value;
+                const amount = parseFloat(document.getElementById("txAmount").value);
+                const acc = accounts.find(a=>a.id===accId);
+                if (!acc) return alert("Account not found");
+                if (amount <= 0) return alert("Amount must be positive");
+                if (type === "withdraw" && acc.balance < amount) return alert("Insufficient funds");
+                const newBal = type === "deposit" ? acc.balance + amount : acc.balance - amount;
+                updateBalance(accId, newBal);
+                addTransaction(accId, type, amount, null, `${type.toUpperCase()} of $${amount.toFixed(2)}`);
+                alert(`✅ Success! New balance: $${newBal.toFixed(2)}`);
+                showTransactionControl(); // refresh form with updated balances
+                // update stats on dashboard if visible later
+            });
+            
+            document.getElementById("transferAdminForm")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let { accounts } = loadData();
+                const fromId = parseInt(document.getElementById("fromAccId").value);
+                const toId = parseInt(document.getElementById("toAccId").value);
+                const amount = parseFloat(document.getElementById("transferAmount").value);
+                if (fromId === toId) return alert("Cannot transfer to same account");
+                const fromAcc = accounts.find(a=>a.id===fromId);
+                const toAcc = accounts.find(a=>a.id===toId);
+                if (!fromAcc || !toAcc) return;
+                if (amount <=0) return alert("Amount must be positive");
+                if (fromAcc.balance < amount) return alert("Insufficient funds");
+                updateBalance(fromId, fromAcc.balance - amount);
+                updateBalance(toId, toAcc.balance + amount);
+                addTransaction(fromId, "transfer", amount, toId, `Transfer to ${toAcc.account_name}`);
+                addTransaction(toId, "transfer", amount, fromId, `Transfer from ${fromAcc.account_name}`);
+                alert(`✅ Transfer of $${amount} completed`);
+                showTransactionControl();
+            });
+        }
+        
+        function showFullTransactionLog() {
+            let { transactions, accounts } = loadData();
+            const allTx = [...transactions].reverse();
+            const panel = document.getElementById("adminDynamicPanel");
+            panel.innerHTML = `<div class="table-wrapper"><table class="data-table"><thead><tr><th>DateTime</th><th>Account</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody>
+                ${allTx.map(tx => {
+                    const acc = accounts.find(a=>a.id===tx.account_id);
+                    return `<tr><td>${new Date(tx.date).toLocaleString()}</td><td>${acc?.account_name || '?'}</td><td><span class="type-badge ${tx.type}">${tx.type}</span></td><td>$${tx.amount.toFixed(2)}</td><td>${tx.description}</td></tr>`;
+                }).join('')}
+            </tbody></table></div>`;
+        }
+        
+        showAdminDashboardStats();
+    }
+
+    window.deleteAccountById = (id) => {
+        let { accounts, customers, transactions } = loadData();
+        const hasTrans = transactions.some(t=>t.account_id===id);
+        if (hasTrans) { alert("Cannot delete account with existing transactions."); return; }
+        accounts = accounts.filter(a=>a.id !== id);
+        customers = customers.filter(c=>c.account_id !== id);
+        saveAccounts(accounts);
+        saveCustomers(customers);
+        alert("Account removed");
+        renderAdminDashboard();
+    };
+
+    // ==================== CUSTOMER PORTAL ====================
+    function renderCustomerLogin() {
+        document.getElementById("root").innerHTML = `
+            <div class="login-card">
+                <h2 style="font-weight:600;">🏦 Customer sign in</h2>
+                <form id="custLoginForm">
+                    <div class="form-group"><label>Username</label><input id="custUser" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="custPass" required></div>
+                    <button type="submit" class="btn-primary">Access dashboard</button>
+                </form>
+                <div style="margin-top:20px; text-align:center; font-size:0.8rem;">Demo: eleanor / pass123 | marcus / pass123 | clara / pass123</div>
+                <div style="margin-top:12px;"><a href="#" onclick="window.location.hash='#landing'" style="color:#475569;">← Home</a></div>
+            </div>
+        `;
+        document.getElementById("custLoginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const uname = document.getElementById("custUser").value;
+            const pwd = document.getElementById("custPass").value;
+            let { customers, accounts } = loadData();
+            const cust = customers.find(c=>c.username===uname && c.password===pwd);
+            if (cust) {
+                const acc = accounts.find(a=>a.id===cust.account_id);
+                if (acc && acc.status === "active") {
+                    session.customerLogged = true;
+                    session.customerInfo = { ...cust, account_id: acc.id, account_number: acc.account_number, balance: acc.balance, full_name: cust.full_name };
+                    window.location.hash = "#customer/dashboard";
+                    renderApp();
+                    return;
+                } else alert("Account inactive");
+            } else alert("Invalid credentials");
+        });
+    }
+
+    function renderCustomerArea() {
+        if (!session.customerLogged) { renderCustomerLogin(); return; }
+        let { accounts, transactions } = loadData();
+        let currentAcc = accounts.find(a=>a.id === session.customerInfo.account_id);
+        if (!currentAcc) { session.customerLogged=false; renderApp(); return; }
+        
+        document.getElementById("root").innerHTML = `
+            <div class="app-container">
+                <div class="glass-header"><h1>✨ Hello, ${currentAcc.account_name}</h1><button id="custLogoutBtn" class="btn-secondary" style="background:#475569; color:white;">Logout</button></div>
+                <div class="nav-bar">
+                    <a data-cust-view="dashboard" class="active">📊 Dashboard</a>
+                    <a data-cust-view="deposit">💰 Deposit</a>
+                    <a data-cust-view="withdraw">💸 Withdraw</a>
+                    <a data-cust-view="transfer">🔄 Transfer</a>
+                    <a data-cust-view="statement">📜 Statement</a>
+                </div>
+                <div id="custPanel"></div>
+            </div>
+        `;
+        
+        document.getElementById("custLogoutBtn").addEventListener("click", ()=>{
+            session.customerLogged=false;
+            session.customerInfo=null;
+            window.location.hash="#landing";
+            renderApp();
+        });
+        
+        const custNavs = document.querySelectorAll("[data-cust-view]");
+        custNavs.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const view = link.getAttribute("data-cust-view");
+                custNavs.forEach(l=>l.classList.remove("active"));
+                link.classList.add("active");
+                if(view === "dashboard") showCustDashboard();
+                if(view === "deposit") showCustSimpleTrans("deposit");
+                if(view === "withdraw") showCustSimpleTrans("withdraw");
+                if(view === "transfer") showCustTransferForm();
+                if(view === "statement") showFullStatement();
+            });
+        });
+        
+        function refreshCurrentAcc() {
+            let { accounts } = loadData();
+            currentAcc = accounts.find(a=>a.id === session.customerInfo.account_id);
+            if(currentAcc) session.customerInfo.balance = currentAcc.balance;
+            return currentAcc;
+        }
+        
+        function showCustDashboard() {
+            const acc = refreshCurrentAcc();
+            let { transactions } = loadData();
+            const userTx = transactions.filter(t=>t.account_id === acc.id).reverse().slice(0, 8);
+            document.getElementById("custPanel").innerHTML = `
+                <div class="stats-grid"><div class="stat-card-silver"><div class="stat-label">Available balance</div><div class="stat-number" id="custBalanceDisplay">$${acc.balance.toFixed(2)}</div></div></div>
+                <div class="action-squares"><div class="action-tile" onclick="document.querySelector('[data-cust-view=\"deposit\"]').click()"><div class="action-icon">💰</div>Deposit</div>
+                <div class="action-tile" onclick="document.querySelector('[data-cust-view=\"withdraw\"]').click()"><div class="action-icon">💸</div>Withdraw</div>
+                <div class="action-tile" onclick="document.querySelector('[data-cust-view=\"transfer\"]').click()"><div class="action-icon">🔄</div>Transfer</div></div>
+                <div class="form-card"><h3>Recent transactions</h3><div class="table-wrapper"><table class="data-table"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody>
+                ${userTx.map(t=>`<tr><td>${new Date(t.date).toLocaleString()}</td><td><span class="type-badge ${t.type}">${t.type}</span></td><td>$${t.amount.toFixed(2)}</td><td>${t.description}</td></tr>`).join('')}
+                </tbody></table></div></div>
+            `;
+        }
+        
+        function showCustSimpleTrans(type) {
+            document.getElementById("custPanel").innerHTML = `<div class="form-card"><h3>${type === 'deposit' ? '💰 Deposit funds' : '💸 Withdraw'}</h3><form id="simpleCustForm"><div class="form-group"><label>Amount (USD)</label><input id="amountVal" type="number" step="0.01" required></div><button class="btn-primary">Confirm ${type}</button></form></div>`;
+            document.getElementById("simpleCustForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                let { accounts } = loadData();
+                const amt = parseFloat(document.getElementById("amountVal").value);
+                const accNow = accounts.find(a=>a.id===currentAcc.id);
+                if(amt<=0) return alert("Positive amount only");
+                if(type==="withdraw" && accNow.balance<amt) return alert("Insufficient funds");
+                const newBal = type==="deposit"? accNow.balance+amt : accNow.balance-amt;
+                updateBalance(currentAcc.id, newBal);
+                addTransaction(currentAcc.id, type, amt, null, `${type.toUpperCase()} of $${amt.toFixed(2)}`);
+                alert(`✅ Successful! New balance: $${newBal.toFixed(2)}`);
+                showCustDashboard();
+            });
+        }
+        
+        function showCustTransferForm() {
+            document.getElementById("custPanel").innerHTML = `<div class="form-card"><h3>Transfer to another account</h3><form id="custTransferExec"><div class="form-group"><label>Destination account number</label><input id="destNumber" placeholder="e.g., SLB1002" required></div><div class="form-group"><label>Amount ($)</label><input id="transferAmt" type="number" step="0.01" required></div><button class="btn-primary">Send money</button></form><div style="margin-top:16px; padding:12px; background:#f8fafc; border-radius:16px;"><small>📋 Other accounts: SLB1001, SLB1002, SLB1003</small></div></div>`;
+            document.getElementById("custTransferExec").addEventListener("submit", (e) => {
+                e.preventDefault();
+                let { accounts } = loadData();
+                const destNum = document.getElementById("destNumber").value;
+                const amount = parseFloat(document.getElementById("transferAmt").value);
+                const source = accounts.find(a=>a.id===currentAcc.id);
+                const dest = accounts.find(a=>a.account_number === destNum);
+                if(!dest) return alert("Destination account not found");
+                if(dest.id === source.id) return alert("Cannot transfer to yourself");
+                if(amount <=0) return alert("Amount >0");
+                if(source.balance < amount) return alert("Insufficient funds");
+                updateBalance(source.id, source.balance - amount);
+                updateBalance(dest.id, dest.balance + amount);
+                addTransaction(source.id, "transfer", amount, dest.id, `Transfer to ${dest.account_name}`);
+                addTransaction(dest.id, "transfer", amount, source.id, `Transfer from ${source.account_name}`);
+                alert(`✅ Transferred $${amount} to ${dest.account_name}`);
+                showCustDashboard();
+            });
+        }
+        
+        function showFullStatement() {
+            let { transactions } = loadData();
+            const myTrans = transactions.filter(t=>t.account_id === currentAcc.id).reverse();
+            document.getElementById("custPanel").innerHTML = `<div class="table-wrapper"><table class="data-table"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Details</th></tr></thead><tbody>
+                ${myTrans.map(t=>`<tr><td>${new Date(t.date).toLocaleString()}</td><td><span class="type-badge ${t.type}">${t.type}</span></td><td>$${t.amount.toFixed(2)}</td><td>${t.description}</td></tr>`).join('')}
+            </tbody></table></div>`;
+        }
+        
+        showCustDashboard();
+    }
+
+    window.addEventListener("hashchange", () => renderApp());
+    renderApp();
+</script>
+</body>
+</html>
